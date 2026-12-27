@@ -1,0 +1,22 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+target/
+build/
+
+# Uploaded runtime files
+backend/uploads/
+uploads/
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F4F8F9;
+    color: #0D3B49;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Lora', Georgia, serif;
+  }
+}

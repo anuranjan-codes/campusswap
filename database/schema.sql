@@ -1,0 +1,91 @@
+-- CampusSwap MySQL 8 Database Schema (from Minor Project-1 Specification)
+CREATE DATABASE IF NOT EXISTS campusswap;
+USE campusswap;
+
+CREATE TABLE users (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  department VARCHAR(60),
+  grad_year INT,
+  verified_status ENUM('PENDING', 'VERIFIED', 'SUSPENDED') DEFAULT 'PENDING',
+  role ENUM('STUDENT', 'ADMIN') DEFAULT 'STUDENT',
+  admission_note VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE listings (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  seller_id BIGINT NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  description TEXT,
+  price DECIMAL(10,2) DEFAULT 0.00,
+  is_free BOOLEAN DEFAULT FALSE,
+  is_negotiable BOOLEAN DEFAULT FALSE,
+  mode VARCHAR(40) DEFAULT 'Sell',
+  category VARCHAR(50) NOT NULL,
+  semester VARCHAR(20),
+  branch VARCHAR(40) DEFAULT 'All branches',
+  course_code VARCHAR(30),
+  hostel_zone VARCHAR(60),
+  condition_tag VARCHAR(30) DEFAULT 'Good',
+  status ENUM('AVAILABLE', 'RESERVED', 'SOLD', 'EXPIRED') DEFAULT 'AVAILABLE',
+  reserved_at TIMESTAMP NULL,
+  reserved_by_id BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (seller_id) REFERENCES users(id) ON DELETE CASCADE,
+  FULLTEXT INDEX idx_listings_search (title, description)
+);
+
+CREATE TABLE listing_images (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  listing_id BIGINT NOT NULL,
+  image_url VARCHAR(500) NOT NULL,
+  FOREIGN KEY (listing_id) REFERENCES listings(id) ON DELETE CASCADE
+);
+
+CREATE TABLE item_requests (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  requester_id BIGINT NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  category VARCHAR(50) NOT NULL,
+  semester VARCHAR(20),
+  max_budget DECIMAL(10,2) DEFAULT 0.00,
+  status ENUM('OPEN', 'FULFILLED', 'CLOSED') DEFAULT 'OPEN',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE chat_threads (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  listing_id BIGINT NOT NULL,
+  buyer_id BIGINT NOT NULL,
+  seller_id BIGINT NOT NULL,
+  meetup_spot VARCHAR(160),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (listing_id) REFERENCES listings(id) ON DELETE CASCADE,
+  FOREIGN KEY (buyer_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (seller_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE chat_messages (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  thread_id BIGINT NOT NULL,
+  sender_id BIGINT NOT NULL,
+  message TEXT NOT NULL,
+  sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (thread_id) REFERENCES chat_threads(id) ON DELETE CASCADE,
+  FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE reports (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  reporter_id BIGINT NOT NULL,
+  listing_id BIGINT NOT NULL,
+  reason VARCHAR(255) NOT NULL,
+  status ENUM('OPEN', 'REVIEWED', 'DISMISSED') DEFAULT 'OPEN',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (reporter_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (listing_id) REFERENCES listings(id) ON DELETE CASCADE
+);
