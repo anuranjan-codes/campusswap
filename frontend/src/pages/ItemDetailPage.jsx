@@ -13,7 +13,7 @@ import {
   Trash2,
   IndianRupee,
 } from 'lucide-react';
-import api from '../api/client';
+import api, { resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { formatTimeRemaining, daysUntilExpiry } from '../utils/search';
 
@@ -141,7 +141,7 @@ export default function ItemDetailPage({ showToast }) {
       <div className="overflow-hidden rounded-2xl border border-[#D4E6E9] bg-white shadow-sm grid md:grid-cols-2">
         <div className="flex flex-col bg-[#EBF4F5]">
           <div className="relative h-72 flex-1">
-            <img src={photos[activePhoto]} alt={listing.title} className="h-full w-full object-cover" />
+            <img src={resolveMediaUrl(photos[activePhoto])} alt={listing.title} className="h-full w-full object-cover" />
             <span
               className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold tracking-wide shadow-sm ${
                 isAvailable
@@ -164,7 +164,7 @@ export default function ItemDetailPage({ showToast }) {
                     activePhoto === idx ? 'border-[#135D66]' : 'border-transparent opacity-70'
                   }`}
                 >
-                  <img src={url} alt="" className="h-full w-full object-cover" />
+                  <img src={resolveMediaUrl(url)} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>

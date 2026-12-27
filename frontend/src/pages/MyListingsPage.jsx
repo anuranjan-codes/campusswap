@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Package, Clock, Pencil, Trash2, CheckCircle2, RotateCcw } from 'lucide-react';
-import api from '../api/client';
+import api, { resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { formatTimeRemaining } from '../utils/search';
 
@@ -88,7 +88,7 @@ export default function MyListingsPage({ showToast }) {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={item.imageUrl}
+                    src={resolveMediaUrl(item.imageUrl)}
                     alt={item.title}
                     className="h-16 w-16 shrink-0 rounded-xl object-cover bg-[#EBF4F5]"
                   />
@@ -145,7 +145,7 @@ export default function MyListingsPage({ showToast }) {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={item.imageUrl}
+                    src={resolveMediaUrl(item.imageUrl)}
                     alt={item.title}
                     className="h-16 w-16 shrink-0 rounded-xl object-cover bg-[#EBF4F5]"
                   />

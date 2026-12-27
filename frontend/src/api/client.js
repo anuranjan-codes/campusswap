@@ -2,8 +2,10 @@ import axios from 'axios';
 
 const TOKEN_KEY = 'campusswap_jwt';
 
+export const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: `${API_BASE}/api`,
 });
 
 // Axios interceptor: attaches JWT to every API call (Slide 4)
@@ -14,6 +16,14 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+export function resolveMediaUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) {
+    return url;
+  }
+  return `${API_BASE}${url.startsWith('/') ? url : `/${url}`}`;
+}
 
 export function saveToken(token) {
   if (token) localStorage.setItem(TOKEN_KEY, token);

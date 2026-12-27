@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Sparkles } from 'lucide-react';
-import api from '../api/client';
+import api, { resolveMediaUrl } from '../api/client';
 import { CATEGORIES, SEMESTERS, BRANCHES, HOSTEL_ZONES } from '../data/mockData';
 
 export default function BrowsePage() {
@@ -191,7 +191,7 @@ export default function BrowsePage() {
             >
               <div className="relative h-44 bg-[#EBF4F5] overflow-hidden">
                 <img
-                  src={item.imageUrl}
+                  src={resolveMediaUrl(item.imageUrl)}
                   alt={item.title}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />

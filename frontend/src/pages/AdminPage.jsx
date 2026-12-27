@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldAlert, UserCheck, Ban, Check, RefreshCw, FileText, Users } from 'lucide-react';
-import api from '../api/client';
+import api, { resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
 export default function AdminPage({ showToast }) {
@@ -128,7 +128,7 @@ export default function AdminPage({ showToast }) {
                     </p>
                     {u.admissionNote && u.admissionNote.startsWith('/uploads/') ? (
                       <a
-                        href={u.admissionNote}
+                        href={resolveMediaUrl(u.admissionNote)}
                         target="_blank"
                         rel="noreferrer"
                         className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#135D66] underline"

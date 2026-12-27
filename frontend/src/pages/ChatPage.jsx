@@ -3,7 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import { Send, MapPin, Lock, IndianRupee, Wifi } from 'lucide-react';
-import api from '../api/client';
+import api, { API_BASE } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { MEETUP_SPOTS } from '../data/mockData';
 
@@ -29,7 +29,7 @@ export default function ChatPage({ showToast }) {
     if (!activeThread) return;
 
     const client = new Client({
-      webSocketFactory: () => new SockJS('/ws'),
+      webSocketFactory: () => new SockJS(`${API_BASE}/ws`),
       reconnectDelay: 3000,
       onConnect: () => {
         setWsConnected(true);

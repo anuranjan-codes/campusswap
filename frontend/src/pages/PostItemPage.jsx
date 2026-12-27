@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import imageCompression from 'browser-image-compression';
 import { Upload, Tag, X } from 'lucide-react';
-import api from '../api/client';
+import api, { resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { CATEGORIES, SEMESTERS, BRANCHES, HOSTEL_ZONES } from '../data/mockData';
 
@@ -302,7 +302,7 @@ export default function PostItemPage({ showToast }) {
             <div className="flex flex-wrap gap-2">
               {imageUrls.map((url, idx) => (
                 <div key={url + idx} className="relative h-16 w-16 overflow-hidden rounded-xl border border-[#D4E6E9]">
-                  <img src={url} alt="" className="h-full w-full object-cover" />
+                  <img src={resolveMediaUrl(url)} alt="" className="h-full w-full object-cover" />
                   <button
                     type="button"
                     onClick={() => setImageUrls((prev) => prev.filter((_, i) => i !== idx))}
